@@ -1,0 +1,16 @@
+{
+  "name": "avidxchange-kiosk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AvidXchange Conference portrait kiosk — photo booth + lead capture (PowerWyze)",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "formidable": "^3.5.1",
+    "nodemailer": "^6.9.13"
+  },
+  "devDependencies": {
+    "vercel": "^59.5.0"
+  }
+}
