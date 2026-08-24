@@ -1,0 +1,20 @@
+{
+  "name": "AvidXchange Conference · Portrait Booth",
+  "short_name": "AvidXchange Booth",
+  "description": "Portrait 1080×1920 conference booth kiosk — photo plus lead capture.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#04101F",
+  "theme_color": "#04101F",
+  "icons": [
+    {
+      "src": "/assets/avidxchange-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AvidXchange">
+  <rect width="64" height="64" rx="14" fill="#1C84FC"/>
+  <!-- Exchange X: left chevron + right stroke, matching the official mark -->
+  <path fill="#082C54" d="M14 14h12.4L38.2 32 26.4 50H14l11.8-18L14 14zm23.6 0H50L38.2 32 50 50H37.6L25.8 32 37.6 14z"/>
+  <path fill="#1C84FC" d="M22.2 27.4L26.4 32l-4.2 4.6H18l4.2-4.6L18 27.4h4.2z"/>
+</svg>

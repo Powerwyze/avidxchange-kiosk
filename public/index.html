@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#04101F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AvidXchange Booth" />
+  <meta name="application-name" content="AvidXchange Booth" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/avidxchange-mark.svg" />
+  <title>AvidXchange Conference · AI Portrait Booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/assets/osk.css" />
+  <link rel="icon" href="/assets/avidxchange-mark.svg" />
+</head>
+<body class="kiosk-portrait">
+
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg__grid" aria-hidden="true"></div>
+  <div class="bg__glow" aria-hidden="true"></div>
+  <div class="bg__grain" aria-hidden="true"></div>
+
+  <div class="rotate-warn" aria-hidden="true">
+    <div class="rotate-warn__icon">↻</div>
+    <div class="rotate-warn__title">Rotate to portrait</div>
+    <div class="rotate-warn__sub">This booth is 1080 × 1920 portrait-only.</div>
+  </div>
+
+  <div class="app">
+
+    <header class="brandbar" role="banner">
+      <img class="brandbar__logo" src="/assets/avidxchange-logo-white.png" alt="AvidXchange" />
+    </header>
+
+    <main class="page">
+
+      <!-- First screen IS the kiosk: live camera + attract overlay -->
+      <section class="booth" id="boothPanel">
+        <div class="booth__cam-wrap" aria-label="Photo booth viewfinder">
+          <video class="booth__cam" id="boothCam" playsinline muted autoplay></video>
+          <img class="booth__cam" id="boothPreview" alt="" hidden />
+          <canvas id="boothCanvas" hidden></canvas>
+
+          <div class="attract" id="attractOverlay">
+            <img class="attract__mark" src="/assets/avidxchange-mark.svg" alt="" />
+            <p class="attract__eyebrow">AvidXchange Conference</p>
+            <h1 class="attract__title">AI Portrait Booth</h1>
+            <p class="attract__lede">Step up. We’ll paint you into a conference editorial — then send it to your phone.</p>
+            <ol class="attract__how">
+              <li><span>1</span> Snap</li>
+              <li><span>2</span> Share your details</li>
+              <li><span>3</span> Email + QR</li>
+            </ol>
+            <button class="btn btn--primary btn--block" id="heroStart" type="button">Start the booth</button>
+            <p class="attract__swap">Placeholder event copy — swap name, date, and venue when confirmed.</p>
+          </div>
+
+          <div class="booth__waitcopy" id="boothWaitCopy" hidden>
+            <div class="xspin" aria-hidden="true">
+              <img src="/assets/avidxchange-mark.svg" alt="" />
+            </div>
+            <div class="booth__waitcopy-eyebrow">Painting your portrait</div>
+            <div class="booth__waitcopy-title">About a minute · AvidXchange blue</div>
+            <div class="booth__waitcopy-sub">Keep this screen up — we’ll email + QR when it’s ready.</div>
+          </div>
+
+          <div class="booth__hud" id="boothHud">
+            <span class="booth__hud-rec">● LIVE</span>
+            <span class="booth__hud-tag">1080 × 1920</span>
+          </div>
+          <div class="booth__corners" aria-hidden="true"></div>
+          <div class="booth__countdown" id="boothCountdown" hidden>5</div>
+          <div class="booth__flash" id="boothFlash"></div>
+        </div>
+
+        <div class="booth__row" id="boothControls" hidden>
+          <button class="btn btn--primary btn--block" id="boothCapture" type="button">Take photo</button>
+          <button class="btn btn--ghost" id="boothRetake" type="button" hidden>Retake</button>
+          <button class="btn btn--accent" id="boothContinue" type="button" hidden>Use this photo</button>
+        </div>
+
+        <div class="booth__err" id="boothErr" role="alert"></div>
+        <div class="booth__queue" id="boothQueue" aria-hidden="true" role="status"></div>
+      </section>
+
+    </main>
+
+    <div class="footer">
+      AvidXchange Conference · Painted by <strong>PowerWyze</strong>
+    </div>
+
+  </div>
+
+  <div class="toaster" id="toaster" aria-live="polite"></div>
+
+  <div class="modal" id="leadModal" aria-hidden="true" role="dialog" aria-labelledby="leadModalTitle">
+    <div class="modal__panel">
+      <div class="modal__title" id="leadModalTitle">Get your portrait</div>
+      <div class="modal__sub">Drop your details and we’ll email the image plus show a QR to grab it on your phone.</div>
+      <label class="field">
+        <span>Name</span>
+        <input class="modal__input" id="leadName" type="text" autocomplete="name" placeholder="Alex Rivera" />
+      </label>
+      <label class="field">
+        <span>Work email</span>
+        <input class="modal__input" id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="alex@company.com" />
+      </label>
+      <label class="field">
+        <span>Company</span>
+        <input class="modal__input" id="leadCompany" type="text" autocomplete="organization" placeholder="Company" />
+      </label>
+      <label class="field">
+        <span>Title <em>(optional)</em></span>
+        <input class="modal__input" id="leadTitle" type="text" autocomplete="organization-title" placeholder="Controller" />
+      </label>
+      <label class="field">
+        <span>Phone <em>(optional)</em></span>
+        <input class="modal__input" id="leadPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0100" />
+      </label>
+      <label class="consent">
+        <input type="checkbox" id="leadConsent" />
+        <span>I agree to receive this one-time portrait email. AvidXchange may follow up about AP automation. No fake data — use your real booth details.</span>
+      </label>
+      <div class="modal__err" id="leadModalErr"></div>
+      <div class="modal__row">
+        <button class="btn btn--ghost" id="leadModalCancel" type="button">Back</button>
+        <button class="btn btn--primary" id="leadModalOk" type="button">Paint my portrait</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="resmodal" id="resModal" aria-hidden="true" role="dialog" aria-labelledby="resModalTitle">
+    <div class="resmodal__panel">
+      <div class="resmodal__title" id="resModalTitle">Your portrait is ready</div>
+      <img class="resmodal__img" id="resModalImg" alt="Your AvidXchange conference portrait" />
+      <div class="resmodal__cta">Scan the QR on your phone, or check the email we just sent.</div>
+      <div class="resmodal__qr">
+        <img class="resmodal__qr-img" id="resModalQr" alt="QR code to download your portrait" />
+        <span class="resmodal__qr-copy">Scan to save<br><strong>Phone download</strong></span>
+      </div>
+      <div class="resmodal__status" id="resModalStatus" hidden></div>
+      <div class="resmodal__row">
+        <button class="btn btn--ghost" id="resModalEmailBtn" type="button">Resend email</button>
+        <button class="btn btn--primary" id="resModalDone" type="button">Done</button>
+      </div>
+      <div class="resmodal__hint">Auto-resets in <span id="resModalTimer">40</span>s</div>
+    </div>
+  </div>
+
+  <script src="/assets/osk.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

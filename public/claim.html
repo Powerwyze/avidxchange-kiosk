@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F8FC" />
+  <title>Your AvidXchange portrait</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#082C54; --blue:#1C84FC; --paper:#F4F8FC; --ink:#082C54; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Manrope, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    .shell { max-width: 420px; margin: 0 auto; padding: 24px 16px 40px; }
+    header { text-align: center; margin-bottom: 18px; }
+    .logo { height: 28px; width: auto; margin-bottom: 12px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+    h1 { font-family: Outfit, sans-serif; font-size: 28px; margin: 6px 0 8px; }
+    p { color: #35557a; line-height: 1.45; }
+    .photo { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(8,44,84,0.12); margin: 16px 0; }
+    .photo img { width: 100%; display: block; aspect-ratio: 9/16; object-fit: contain; background: #04101F; }
+    .btn { display: block; width: 100%; text-align: center; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 12px; border: 0; font-size: 15px; }
+    .err { color: #b42318; font-size: 14px; }
+    footer { text-align: center; font-size: 11px; color: #6A86A6; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <img class="logo" src="/assets/avidxchange-logo-blue.png" alt="AvidXchange" />
+      <div class="eyebrow">AvidXchange Conference</div>
+      <h1>Your portrait is ready</h1>
+      <p>Save it to your phone. Placeholder event copy — swap the conference name when confirmed.</p>
+    </header>
+    <div class="photo" id="photoCard">
+      <img id="photoImg" alt="Your AvidXchange portrait" hidden />
+    </div>
+    <p class="err" id="err" hidden></p>
+    <a class="btn" id="downloadBtn" href="#" download="avidxchange-portrait.png">Download portrait</a>
+    <footer>Painted by PowerWyze · avidxchange.com</footer>
+  </main>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const url = params.get("u") || "";
+      const img = document.getElementById("photoImg");
+      const btn = document.getElementById("downloadBtn");
+      const err = document.getElementById("err");
+      if (!url || !/^https?:\/\//i.test(url)) {
+        err.hidden = false;
+        err.textContent = "This link looks expired or invalid. Head back to the booth for a new QR.";
+        btn.hidden = true;
+        return;
+      }
+      img.src = url;
+      img.hidden = false;
+      btn.href = url;
+    })();
+  </script>
+</body>
+</html>
